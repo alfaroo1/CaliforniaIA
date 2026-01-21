@@ -9,7 +9,7 @@ from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
 
-# Cargar datos (siempre desde la URL)
+# Cargar datos
 url = "https://raw.githubusercontent.com/ageron/handson-ml/master/datasets/housing/housing.csv"
 df = pd.read_csv(url)
 
@@ -42,10 +42,10 @@ model_pipeline = Pipeline([
     ('preprocessor', preprocessor),
     ('regressor', RandomForestRegressor(n_estimators=100, random_state=42))
 ])
-model_pipeline.fit(X, y)
+model_pipeline.fit(X_train, y_train)
 
 
-# Inicializar FastAPI
+# FastAPI
 app = FastAPI(title="Precios de Viviendas en California")
 
 class HouseData(BaseModel):

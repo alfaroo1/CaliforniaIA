@@ -66,3 +66,11 @@ Envia un objeto JSON con los siguientes campos:
 {
   "predicted_median_house_value": 286600.00
 }
+
+## Despliegue
+
+- La aplicacion esta desplegada en **Railway**.
+- URL publica de la API: `https://modeloia.up.railway.app`
+- Documentacion interactiva (Swagger UI): `https://modeloia.up.railway.app/docs`
+- Railway instala automaticamente las dependencias desde `requirements.txt`.
+- El servidor se inicia con el comando: `uvicorn main:app --host 0.0.0.0 --port $PORT`
